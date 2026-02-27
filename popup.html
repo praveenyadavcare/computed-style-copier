@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Computed Style Copier</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 12px;
+        min-width: 260px;
+        max-width: 320px;
+        background: #0b1120;
+        color: #e5e7eb;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 4px;
+        font-weight: 600;
+        color: #f9fafb;
+      }
+      p {
+        margin: 0;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+      .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      button {
+        border-radius: 6px;
+        border: none;
+        padding: 6px 10px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: background 120ms ease, transform 80ms ease,
+          box-shadow 120ms ease, opacity 80ms ease;
+      }
+      button.primary {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: #f9fafb;
+        box-shadow: 0 8px 14px rgba(79, 70, 229, 0.45);
+      }
+      button.secondary {
+        background: rgba(31, 41, 55, 0.9);
+        color: #e5e7eb;
+        border: 1px solid rgba(75, 85, 99, 0.8);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+        box-shadow: none;
+      }
+      button:not(:disabled):hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 18px rgba(79, 70, 229, 0.55);
+      }
+      button:not(:disabled):active {
+        transform: translateY(0);
+        box-shadow: 0 6px 10px rgba(79, 70, 229, 0.4);
+      }
+      .status {
+        margin-top: 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        font-size: 11px;
+        line-height: 1.4;
+      }
+      .status-label {
+        font-weight: 500;
+        color: #e5e7eb;
+      }
+      .status-meta {
+        margin-top: 2px;
+        color: #9ca3af;
+      }
+      .hint {
+        margin-top: 6px;
+        font-size: 10px;
+        color: #6b7280;
+      }
+      .json-section {
+        margin-top: 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        font-size: 10px;
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .json-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        color: #e5e7eb;
+        font-weight: 500;
+      }
+      .json-preview {
+        max-height: 120px;
+        overflow: auto;
+        padding: 4px 6px;
+        border-radius: 4px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          'Liberation Mono', 'Courier New', monospace;
+        font-size: 10px;
+        white-space: pre;
+        color: #d1d5db;
+      }
+      .json-header button {
+        padding: 3px 6px;
+        font-size: 10px;
+        border-radius: 999px;
+        background: rgba(31, 41, 55, 0.9);
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        color: #e5e7eb;
+        box-shadow: none;
+      }
+      .json-header button:hover {
+        transform: none;
+        box-shadow: none;
+        background: rgba(55, 65, 81, 0.9);
+      }
+      .pill {
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 10px;
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        background: rgba(15, 23, 42, 0.9);
+        color: #d1d5db;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Computed Style Copier</h1>
+      <p>Select any element on the page, then reuse its computed styles anywhere.</p>
+
+      <div class="buttons">
+        <button id="copyButton" class="primary">
+          <span>Copy styles (pick element)</span>
+        </button>
+        <button id="applyButton" class="secondary" disabled>
+          <span>Apply styles (pick element)</span>
+        </button>
+      </div>
+
+      <div class="status">
+        <div class="status-label">
+          <span id="statusText">No style copied yet.</span>
+        </div>
+        <div class="status-meta" id="statusMeta"></div>
+      </div>
+
+      <div class="json-section" id="jsonSection">
+        <div class="json-header">
+          <span>JSON preview of copied styles</span>
+          <button id="copyJsonButton">Copy JSON</button>
+        </div>
+        <pre class="json-preview" id="jsonPreview"></pre>
+      </div>
+
+      <div class="hint">
+        <span class="pill">Tip</span>
+        &nbsp;You can also right-click directly on elements to copy/apply styles from the context menu.
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+  </html>
+
